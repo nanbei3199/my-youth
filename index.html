@@ -1,0 +1,1696 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赵子墨 · 会计学个人网站</title>
+    <style>
+        /* ===== 全局重置 & 变量 ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --primary: #4F46E5;
+            --primary-light: #818CF8;
+            --primary-dark: #3730A3;
+            --secondary: #0EA5E9;
+            --accent: #F59E0B;
+            --bg: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #94A3B8;
+            --border: #E2E8F0;
+            --shadow: 0 4px 20px rgba(79, 70, 229, 0.10);
+            --shadow-hover: 0 12px 40px rgba(79, 70, 229, 0.18);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            --max-width: 1120px;
+            --nav-height: 64px;
+        }
+        /* 深色模式 */
+        [data-theme="dark"] {
+            --bg: #0F172A;
+            --card-bg: #1E293B;
+            --text: #F1F5F9;
+            --text-secondary: #CBD5E1;
+            --text-muted: #64748B;
+            --border: #334155;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.40);
+            --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.60);
+        }
+        /* ===== 基础样式 ===== */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+            padding-top: var(--nav-height);
+            -webkit-font-smoothing: antialiased;
+        }
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color var(--transition);
+        }
+        a:hover {
+            color: var(--primary-dark);
+        }
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* ===== 导航栏 ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: var(--nav-height);
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-bottom: 1px solid var(--border);
+            transition: background 0.3s, border-color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        [data-theme="dark"] .navbar {
+            background: rgba(15, 23, 42, 0.85);
+        }
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: -0.3px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .navbar-brand .badge-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary);
+            margin-right: 2px;
+            flex-shrink: 0;
+        }
+        .navbar-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .navbar-links a {
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 40px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: all var(--transition);
+        }
+        .navbar-links a:hover {
+            color: var(--primary);
+            background: rgba(79, 70, 229, 0.08);
+        }
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: 8px;
+        }
+        .navbar-actions button {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 8px 10px;
+            border-radius: 40px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            transition: all var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .navbar-actions button:hover {
+            background: rgba(79, 70, 229, 0.10);
+            color: var(--primary);
+        }
+        .navbar-actions .print-btn {
+            font-size: 1rem;
+        }
+        /* 移动端导航折叠 */
+        .nav-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text);
+            cursor: pointer;
+            padding: 4px;
+        }
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+            .navbar-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: var(--nav-height);
+                left: 0;
+                right: 0;
+                background: var(--card-bg);
+                border-bottom: 1px solid var(--border);
+                padding: 16px 24px;
+                gap: 4px;
+                box-shadow: var(--shadow);
+            }
+            .navbar-links.open {
+                display: flex;
+            }
+            .navbar-links a {
+                padding: 10px 14px;
+                width: 100%;
+            }
+            .navbar-actions .print-btn span {
+                display: none;
+            }
+        }
+        /* ===== Hero 区 ===== */
+        .hero {
+            padding: 48px 0 32px;
+            position: relative;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle at 70% 30%, rgba(79, 70, 229, 0.06), transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .hero .container {
+            position: relative;
+            z-index: 1;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .hero-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            font-size: 2.6rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.25);
+            flex-shrink: 0;
+            margin-bottom: 4px;
+            overflow: hidden;
+            transition: transform var(--transition);
+        }
+        .hero-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .hero-avatar:hover {
+            transform: scale(1.02);
+        }
+        .hero-name {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            color: var(--text);
+        }
+        .hero-name span {
+            color: var(--primary);
+        }
+        .hero-title {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .hero-title .tag {
+            background: rgba(79, 70, 229, 0.12);
+            color: var(--primary);
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .hero-desc {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 480px;
+            line-height: 1.7;
+        }
+        .hero-contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            margin-top: 4px;
+        }
+        .hero-contact a,
+        .hero-contact .contact-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            transition: color var(--transition);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: inherit;
+            padding: 0;
+        }
+        .hero-contact a:hover,
+        .hero-contact .contact-item:hover {
+            color: var(--primary);
+        }
+        .hero-contact .icon {
+            font-size: 1.1rem;
+            line-height: 1;
+        }
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .hero-badges .badge {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all var(--transition);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+        }
+        .hero-badges .badge:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .hero-stat {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 20px 16px;
+            text-align: center;
+            transition: all var(--transition);
+            box-shadow: var(--shadow);
+        }
+        .hero-stat:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .hero-stat .number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+        .hero-stat .label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .hero-right {
+                order: -1;
+            }
+            .hero-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .hero-name {
+                font-size: 2rem;
+            }
+            .hero-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            .hero-contact {
+                gap: 8px 14px;
+                font-size: 0.8rem;
+            }
+            .hero-name {
+                font-size: 1.6rem;
+            }
+            .hero-avatar {
+                width: 72px;
+                height: 72px;
+                font-size: 1.6rem;
+            }
+        }
+        /* ===== 亮点成果 ===== */
+        .section {
+            padding: 48px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .section:last-of-type {
+            border-bottom: none;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+        .section-header .line {
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, var(--primary), transparent);
+            opacity: 0.25;
+        }
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .highlight-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all var(--transition);
+            box-shadow: var(--shadow);
+        }
+        .highlight-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-light);
+        }
+        .highlight-icon {
+            font-size: 1.6rem;
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(79, 70, 229, 0.10);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+        .highlight-content .stat {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+        .highlight-content .desc {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+        /* ===== Tabs 通用 ===== */
+        .tabs-container {
+            margin-top: 4px;
+        }
+        .tabs-nav {
+            display: flex;
+            gap: 4px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .tabs-nav button {
+            background: transparent;
+            border: none;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all var(--transition);
+            font-family: inherit;
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            position: relative;
+        }
+        .tabs-nav button:hover {
+            color: var(--text);
+            background: rgba(79, 70, 229, 0.04);
+        }
+        .tabs-nav button.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        .tabs-nav button:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: -2px;
+        }
+        .tabs-panel {
+            display: none;
+            animation: fadeUp 0.3s ease;
+        }
+        .tabs-panel.active {
+            display: block;
+        }
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* ===== 经历卡片 ===== */
+        .exp-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+        }
+        .exp-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        .exp-card .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px 16px;
+            margin-bottom: 12px;
+        }
+        .exp-card .header .title {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        .exp-card .header .sub {
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .exp-card .header .date {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-weight: 500;
+            background: var(--bg);
+            padding: 2px 14px;
+            border-radius: 40px;
+            white-space: nowrap;
+        }
+        .exp-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 6px 0 0;
+        }
+        .exp-card ul li {
+            padding: 4px 0 4px 22px;
+            position: relative;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        .exp-card ul li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .exp-card .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+        .exp-card .tech-tags span {
+            background: rgba(79, 70, 229, 0.08);
+            color: var(--primary);
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 0.72rem;
+            font-weight: 500;
+        }
+        /* ===== 项目卡片 ===== */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px 24px;
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-light);
+        }
+        .project-card .name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+        .project-card .role {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .project-card .role .date {
+            font-weight: 400;
+        }
+        .project-card .desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            flex: 1;
+        }
+        .project-card .desc ul {
+            list-style: none;
+            padding: 0;
+            margin: 6px 0 0;
+        }
+        .project-card .desc ul li {
+            padding: 2px 0 2px 18px;
+            position: relative;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+        .project-card .desc ul li::before {
+            content: '·';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .project-card .tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+        .project-card .tech span {
+            background: var(--bg);
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+        .project-card .link {
+            margin-top: 12px;
+            font-size: 0.85rem;
+        }
+        /* ===== 作品集 Gallery ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+        .gallery-item:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-light);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            transition: transform var(--transition);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.02);
+        }
+        .gallery-item .caption {
+            padding: 12px 16px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text);
+            text-align: center;
+            background: var(--card-bg);
+        }
+        /* ===== 技能矩阵 ===== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 16px;
+        }
+        .skill-group {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 18px 20px;
+            box-shadow: var(--shadow);
+        }
+        .skill-group .group-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .skill-group .group-title .icon {
+            font-size: 1rem;
+        }
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .skill-items .skill-tag {
+            background: rgba(79, 70, 229, 0.08);
+            color: var(--text-secondary);
+            padding: 3px 14px;
+            border-radius: 40px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            border: 1px solid transparent;
+            transition: all var(--transition);
+        }
+        .skill-items .skill-tag:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(79, 70, 229, 0.12);
+        }
+        /* ===== 教育 & 证书 ===== */
+        .edu-cert-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .edu-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            box-shadow: var(--shadow);
+        }
+        .edu-card .school {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .edu-card .major {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .edu-card .detail {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-top: 6px;
+            line-height: 1.7;
+        }
+        .edu-card .detail .highlight {
+            color: var(--text);
+            font-weight: 500;
+        }
+        .cert-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .cert-list .cert-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            transition: all var(--transition);
+            box-shadow: var(--shadow);
+        }
+        .cert-list .cert-item:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+        .cert-list .cert-item .year {
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-left: 4px;
+        }
+        @media (max-width: 768px) {
+            .edu-cert-grid {
+                grid-template-columns: 1fr;
+            }
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+        @media (max-width: 480px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            .exp-card .header {
+                flex-direction: column;
+            }
+            .exp-card .header .date {
+                align-self: flex-start;
+            }
+            .section {
+                padding: 32px 0;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .gallery-item img {
+                height: 140px;
+            }
+        }
+        /* ===== 页脚 ===== */
+        .footer {
+            padding: 32px 0 24px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+        .footer .heart {
+            color: #EF4444;
+        }
+        /* ===== 返回顶部 ===== */
+        .back-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(79, 70, 229, 0.30);
+            transition: all var(--transition);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .back-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        .back-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.40);
+        }
+        /* ===== 打印样式 ===== */
+        @media print {
+            body {
+                background: #fff !important;
+                color: #000 !important;
+                padding-top: 0 !important;
+                font-size: 11px;
+            }
+            .navbar {
+                display: none !important;
+            }
+            .back-top {
+                display: none !important;
+            }
+            .container {
+                max-width: 100% !important;
+                padding: 0 20px !important;
+            }
+            .hero {
+                padding: 24px 0 16px !important;
+            }
+            .hero-grid {
+                display: block !important;
+            }
+            .hero-right {
+                margin-top: 16px !important;
+            }
+            .hero-stats {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+            .section {
+                padding: 16px 0 !important;
+                border-bottom: 1px solid #ddd !important;
+                page-break-inside: avoid;
+            }
+            .exp-card,
+            .project-card,
+            .edu-card,
+            .skill-group,
+            .highlight-card,
+            .hero-stat,
+            .gallery-item {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+                background: #fff !important;
+                transform: none !important;
+            }
+            .tabs-nav button {
+                border-bottom: 2px solid transparent !important;
+            }
+            .tabs-nav button.active {
+                border-bottom-color: #000 !important;
+                color: #000 !important;
+            }
+            .tabs-panel {
+                display: block !important;
+            }
+            .tabs-panel:not(.active) {
+                display: none !important;
+            }
+            .project-grid {
+                grid-template-columns: 1fr 1fr !important;
+            }
+            .edu-cert-grid {
+                grid-template-columns: 1fr 1fr !important;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr 1fr 1fr !important;
+            }
+            .highlight-grid {
+                grid-template-columns: repeat(4, 1fr) !important;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(4, 1fr) !important;
+            }
+            .hero-contact a,
+            .hero-contact .contact-item {
+                color: #000 !important;
+            }
+            a {
+                color: #000 !important;
+                text-decoration: underline !important;
+            }
+            .hero-badges .badge {
+                border-color: #ccc !important;
+                background: #f5f5f5 !important;
+            }
+            .cert-list .cert-item {
+                border-color: #ccc !important;
+                background: #fafafa !important;
+            }
+            .exp-card .tech-tags span {
+                background: #f0f0f0 !important;
+                color: #000 !important;
+            }
+            .project-card .tech span {
+                background: #f0f0f0 !important;
+                border-color: #ccc !important;
+            }
+            .skill-items .skill-tag {
+                background: #f0f0f0 !important;
+                color: #000 !important;
+            }
+            .footer {
+                border-top-color: #ddd !important;
+            }
+            [data-theme="dark"] .navbar {
+                background: #fff !important;
+            }
+            .navbar-actions .print-btn {
+                display: none !important;
+            }
+            .nav-toggle {
+                display: none !important;
+            }
+            .navbar-links {
+                display: flex !important;
+                flex-direction: row !important;
+                position: static !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                border: none !important;
+            }
+            .navbar-links a {
+                padding: 4px 12px !important;
+                color: #000 !important;
+            }
+            .navbar-brand .badge-dot {
+                background: #000 !important;
+            }
+            .hero-avatar {
+                background: #000 !important;
+                color: #fff !important;
+            }
+            .hero-stat .number {
+                color: #000 !important;
+            }
+            .gallery-item img {
+                height: auto !important;
+                max-height: 120px;
+            }
+        }
+        /* ===== prefers-reduced-motion ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            .tabs-panel {
+                animation: none !important;
+            }
+        }
+        /* ===== 辅助 ===== */
+        .text-center {
+            text-align: center;
+        }
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .gap-4 {
+            gap: 4px;
+        }
+        .flex-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .copy-toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text);
+            color: var(--bg);
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 2000;
+            box-shadow: var(--shadow-hover);
+        }
+        .copy-toast.show {
+            opacity: 1;
+        }
+        [data-theme="dark"] .copy-toast {
+            background: var(--card-bg);
+            color: var(--text);
+        }
+        /* 滚动条 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+        /* 空状态提示 */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            background: var(--card-bg);
+            border: 2px dashed var(--border);
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+        }
+        .empty-state .icon {
+            font-size: 2.4rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 导航栏 ===== -->
+    <nav class="navbar" role="navigation" aria-label="主导航">
+        <div class="container">
+            <div class="navbar-brand">
+                <span class="badge-dot"></span>
+                赵子墨
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="切换菜单" aria-expanded="false">
+                ☰
+            </button>
+            <div class="navbar-links" id="navLinks">
+                <a href="#highlights">亮点</a>
+                <a href="#experience">经历</a>
+                <a href="#projects">项目</a>
+                <a href="#gallery">作品集</a>
+                <a href="#skills">技能</a>
+                <a href="#education">教育</a>
+                <div class="navbar-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="切换深色/浅色模式" title="切换主题">
+                        🌓
+                    </button>
+                    <button class="print-btn" onclick="window.print()" aria-label="打印简历" title="打印 PDF">
+                        🖨️ <span>打印</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== Toast 提示 ===== -->
+    <div class="copy-toast" id="copyToast">已复制到剪贴板</div>
+
+    <!-- ===== 返回顶部 ===== -->
+    <button class="back-top" id="backTop" aria-label="返回顶部" title="返回顶部">↑</button>
+
+    <!-- ===== 主内容 ===== -->
+    <main id="app">
+        <!-- 所有模块由 JS 动态渲染 -->
+    </main>
+
+    <script>
+        // ================================================================
+        //  数据 — 赵子墨 · 会计学（完整版 + 头像图片 + 作品集，已删除 curious cat）
+        // ================================================================
+        const resume = {
+            name: '赵子墨',
+            title: '准大一新生 · 会计学方向',
+            avatar: '赵', // fallback text if image fails
+            image: 'beautiful scenery.jpg', // 头像图片
+            contact: {
+                email: '3642178844@qq.com',
+                phone: '134-2131-2176'
+            },
+            bio: '对财务数据与商业分析充满兴趣，具备扎实的会计学理论基础与数据工具应用能力。同时热爱围棋与艺术，拥有丰富的比赛与舞台经验，善于在多元领域中发现规律与创新。',
+            tags: ['Python', 'Excel', '回归分析', '聚类分析', '模型构建', '围棋业余5段', '芭蕾八级'],
+            stats: [
+                { number: '9次', label: '100+人汇报' },
+                { number: '1900+', label: '话剧观众' },
+                { number: '12次', label: '学业优异奖' }
+            ],
+            highlights: [
+                { icon: '♟️', stat: '围棋冠军', desc: '深圳市罗湖区中小学生棋类比赛组别冠军（2017、2021），业余5段' },
+                { icon: '🎭', stat: '话剧《恋爱的犀牛》', desc: '入围中文戏剧节决赛，获“最佳主题奖”，面向1900+观众表演' },
+                { icon: '🤖', stat: 'Python机器人实践', desc: '搭建避障机器人、火警机器人模型，实现硬件与编程结合' },
+                { icon: '📝', stat: '分析报告获奖', desc: '《关于现代语言贬值及“通货膨胀”现象的分析》获级部优秀主题奖' }
+            ],
+            experiences: [], // 无实习经历
+            projects: [{
+                id: 'proj1',
+                name: '多主题公开汇报',
+                role: '主讲人',
+                date: '2023-2026',
+                details: [
+                    '完成 <strong>100+</strong> 人数汇报共 9 次，内容涵盖社会、生活、艺术、物理、英语、话剧等方面，锻炼了公开演讲与知识整合能力。'
+                ],
+                tech: ['演讲', 'PPT', '内容策划']
+            }, {
+                id: 'proj2',
+                name: '话剧《恋爱的犀牛》',
+                role: '演员',
+                date: '2025',
+                details: [
+                    '参演经典话剧，成功进入中文戏剧节决赛，在 <strong>1900+</strong> 人面前表演，最终荣获“最佳主题奖”，提升了舞台表现力与团队协作能力。'
+                ],
+                tech: ['戏剧表演', '舞台调度']
+            }, {
+                id: 'proj3',
+                name: 'Python 机器人搭建',
+                role: '开发者',
+                date: '2024',
+                details: [
+                    '使用 Python 简单搭建避障机器人与火警机器人模型，实现了基础传感器控制与逻辑编程，培养了动手实践与跨学科应用能力。'
+                ],
+                tech: ['Python', '硬件控制', '传感器']
+            }, {
+                id: 'proj4',
+                name: '语言“通货膨胀”现象分析',
+                role: '作者',
+                date: '2025',
+                details: [
+                    '撰写报告《关于现代语言贬值及“通货膨胀”现象的分析》，深入探讨语言演变与社会文化关系，获评“级部优秀主题奖”。'
+                ],
+                tech: ['社会语言学', '数据分析', '报告撰写']
+            }],
+            // 已删除 "curious cat.jpg" 项
+            gallery: [
+                { src: 'bored cat.jpg', title: 'Bored Cat' },
+                { src: 'rabbit.jpg', title: 'Rabbit' },
+                { src: 'sleepy cat.jpg', title: 'Sleepy Cat' }
+            ],
+            skills: [{
+                category: '💻 编程与数据工具',
+                items: ['Python', 'Excel（高级函数 & 数据透视表）']
+            }, {
+                category: '📊 数据分析与建模',
+                items: ['回归分析', '聚类分析', '模型构建']
+            }, {
+                category: '♟️ 围棋特长',
+                items: ['业余5段（2020）', '深圳市罗湖区冠军（2017、2021）', '广东省青少年围棋锦标赛第八名（2019，12岁参加16岁组）', '中国中学生围棋锦标赛团体季军（2024）', '深圳市高中四校体育联赛团体冠军（2025）']
+            }, {
+                category: '🎭 艺术与体育',
+                items: ['芭蕾八级（2020）', '话剧表演', '滑冰', '游泳', '羽毛球']
+            }, {
+                category: '🌐 语言与沟通',
+                items: ['中文（母语）', '英语（可对话）']
+            }, {
+                category: '🎬 其他技能',
+                items: ['剪辑', 'Photoshop']
+            }],
+            education: {
+                university: '华南师范大学',
+                major: '会计学（拟入学）',
+                period: '2026.09 – 2030.06',
+                highSchool: '深圳中学（2023.09 – 2026.06）',
+                highSchoolDetail: '',
+                ap: '',
+                exam: ''
+            },
+            certificates: [
+                { name: '阿里达摩院“人工智能训练师初级”证书', year: '2026' },
+                { name: '阿里达摩院“人工智能训练师高级”证书', year: '2026' },
+                { name: '华为云系列证书', year: '2026' },
+                { name: '科大讯飞AI系列证书', year: '2026' },
+                { name: '玻尔“AI4S Cup-Python基础能力认证”AI证书', year: '2026' },
+                { name: '12次年级学业优异奖', year: '2023-2026' },
+                { name: '校级三好学生', year: '2023' },
+                { name: 'Datawhale&互联网大厂AI系列证书', year: '2026' }
+            ],
+            footer: '© 2026 赵子墨 · 会计学 · 用 ❤️ 与数据构建'
+        };
+
+        // ================================================================
+        //  渲染引擎
+        // ================================================================
+        const app = document.getElementById('app');
+
+        // ---- 工具 ----
+        function createElement(tag, cls, content) {
+            const el = document.createElement(tag);
+            if (cls) el.className = cls;
+            if (content !== undefined) {
+                if (typeof content === 'string') el.innerHTML = content;
+                else if (content instanceof Node) el.appendChild(content);
+                else if (Array.isArray(content)) content.forEach(c => el.appendChild(c));
+            }
+            return el;
+        }
+
+        // ---- 渲染 Hero ----
+        function renderHero() {
+            const section = createElement('section', 'hero');
+            const container = createElement('div', 'container');
+            const grid = createElement('div', 'hero-grid');
+
+            const left = createElement('div', 'hero-left');
+            const avatar = createElement('div', 'hero-avatar');
+            if (resume.image) {
+                const img = createElement('img', '');
+                img.src = resume.image;
+                img.alt = resume.name;
+                img.onerror = function() {
+                    this.style.display = 'none';
+                    const fallback = document.createTextNode(resume.avatar || resume.name.charAt(0));
+                    avatar.appendChild(fallback);
+                    avatar.style.background = 'linear-gradient(135deg, var(--primary), var(--secondary))';
+                    avatar.style.color = '#fff';
+                    avatar.style.fontSize = '2.6rem';
+                    avatar.style.display = 'flex';
+                    avatar.style.alignItems = 'center';
+                    avatar.style.justifyContent = 'center';
+                };
+                avatar.appendChild(img);
+            } else {
+                avatar.textContent = resume.avatar || resume.name.charAt(0);
+                avatar.style.background = 'linear-gradient(135deg, var(--primary), var(--secondary))';
+                avatar.style.color = '#fff';
+            }
+
+            const name = createElement('h1', 'hero-name', `${resume.name} <span>·</span> ${resume.title}`);
+            const title = createElement('div', 'hero-title');
+            title.innerHTML = `📊 ${resume.title} <span class="tag">准大一</span>`;
+
+            const desc = createElement('p', 'hero-desc', resume.bio);
+
+            const contact = createElement('div', 'hero-contact');
+            const emailItem = createElement('button', 'contact-item', '');
+            emailItem.innerHTML = `<span class="icon">✉️</span> ${resume.contact.email}`;
+            emailItem.setAttribute('data-email', resume.contact.email);
+            emailItem.addEventListener('click', function(e) {
+                const email = this.getAttribute('data-email');
+                navigator.clipboard.writeText(email).then(() => {
+                    showToast('已复制邮箱：' + email);
+                }).catch(() => {
+                    const inp = document.createElement('input');
+                    inp.value = email;
+                    document.body.appendChild(inp);
+                    inp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(inp);
+                    showToast('已复制邮箱：' + email);
+                });
+            });
+
+            const phone = createElement('a', 'contact-item', '');
+            phone.innerHTML = `<span class="icon">📱</span> ${resume.contact.phone}`;
+            phone.href = `tel:${resume.contact.phone.replace(/\s/g,'')}`;
+
+            contact.appendChild(emailItem);
+            contact.appendChild(phone);
+
+            const badges = createElement('div', 'hero-badges');
+            resume.tags.forEach(t => {
+                const b = createElement('span', 'badge', t);
+                badges.appendChild(b);
+            });
+
+            left.appendChild(avatar);
+            left.appendChild(name);
+            left.appendChild(title);
+            left.appendChild(desc);
+            left.appendChild(contact);
+            left.appendChild(badges);
+
+            const right = createElement('div', 'hero-right');
+            const statsGrid = createElement('div', 'hero-stats');
+            resume.stats.forEach(s => {
+                const card = createElement('div', 'hero-stat');
+                const num = createElement('div', 'number', s.number);
+                const label = createElement('div', 'label', s.label);
+                card.appendChild(num);
+                card.appendChild(label);
+                statsGrid.appendChild(card);
+            });
+            right.appendChild(statsGrid);
+
+            grid.appendChild(left);
+            grid.appendChild(right);
+            container.appendChild(grid);
+            section.appendChild(container);
+            return section;
+        }
+
+        // ---- 渲染亮点 ----
+        function renderHighlights() {
+            const section = createElement('section', 'section');
+            section.id = 'highlights';
+            const container = createElement('div', 'container');
+            const header = createElement('div', 'section-header');
+            header.innerHTML = `<h2>✨ 亮点成果</h2><span class="line"></span>`;
+            container.appendChild(header);
+
+            const grid = createElement('div', 'highlight-grid');
+            resume.highlights.forEach(h => {
+                const card = createElement('div', 'highlight-card');
+                const icon = createElement('div', 'highlight-icon', h.icon);
+                const content = createElement('div', 'highlight-content');
+                const stat = createElement('div', 'stat', h.stat);
+                const desc = createElement('div', 'desc', h.desc);
+                content.appendChild(stat);
+                content.appendChild(desc);
+                card.appendChild(icon);
+                card.appendChild(content);
+                grid.appendChild(card);
+            });
+            container.appendChild(grid);
+            section.appendChild(container);
+            return section;
+        }
+
+        // ---- 渲染经历（无数据，显示空状态） ----
+        function renderExperience() {
+            const section = createElement('section', 'section');
+            section.id = 'experience';
+            const container = createElement('div', 'container');
+            const header = createElement('div', 'section-header');
+            header.innerHTML = `<h2>💼 经历</h2><span class="line"></span>`;
+            container.appendChild(header);
+
+            const empty = createElement('div', 'empty-state');
+            empty.innerHTML = `<span class="icon">📋</span> 暂无实习或工作经历，正在积累中…`;
+            container.appendChild(empty);
+            section.appendChild(container);
+            return section;
+        }
+
+        // ---- 渲染项目（实践经历作为项目） ----
+        function renderProjects() {
+            const section = createElement('section', 'section');
+            section.id = 'projects';
+            const container = createElement('div', 'container');
+            const header = createElement('div', 'section-header');
+            header.innerHTML = `<h2>🚀 实践项目</h2><span class="line"></span>`;
+            container.appendChild(header);
+
+            const grid = createElement('div', 'project-grid');
+            resume.projects.forEach(p => {
+                grid.appendChild(createProjectCard(p));
+            });
+            container.appendChild(grid);
+            section.appendChild(container);
+            return section;
+        }
+
+        function createProjectCard(p) {
+            const card = createElement('div', 'project-card');
+            const name = createElement('div', 'name', p.name);
+            const role = createElement('div', 'role', `${p.role} <span class="date">${p.date}</span>`);
+            card.appendChild(name);
+            card.appendChild(role);
+
+            const desc = createElement('div', 'desc');
+            const ul = createElement('ul', '');
+            p.details.forEach(d => {
+                const li = createElement('li', '', d);
+                ul.appendChild(li);
+            });
+            desc.appendChild(ul);
+            card.appendChild(desc);
+
+            if (p.tech && p.tech.length) {
+                const tech = createElement('div', 'tech');
+                p.tech.forEach(t => {
+                    const span = createElement('span', '', t);
+                    tech.appendChild(span);
+                });
+                card.appendChild(tech);
+            }
+            return card;
+        }
+
+        // ---- 渲染作品集 Gallery ----
+        function renderGallery() {
+            const section = createElement('section', 'section');
+            section.id = 'gallery';
+            const container = createElement('div', 'container');
+            const header = createElement('div', 'section-header');
+            header.innerHTML = `<h2>🖼️ 作品集</h2><span class="line"></span>`;
+            container.appendChild(header);
+
+            const grid = createElement('div', 'gallery-grid');
+            resume.gallery.forEach(item => {
+                const card = createElement('div', 'gallery-item');
+                const img = createElement('img', '');
+                img.src = item.src;
+                img.alt = item.title;
+                img.loading = 'lazy';
+                img.onerror = function() {
+                    this.src = '';
+                    this.alt = '图片加载失败';
+                    this.style.objectFit = 'contain';
+                    this.style.padding = '20px';
+                };
+                const caption = createElement('div', 'caption', item.title);
+                card.appendChild(img);
+                card.appendChild(caption);
+                grid.appendChild(card);
+            });
+            container.appendChild(grid);
+            section.appendChild(container);
+            return section;
+        }
+
+        // ---- 渲染技能 ----
+        function renderSkills() {
+            const section = createElement('section', 'section');
+            section.id = 'skills';
+            const container = createElement('div', 'container');
+            const header = createElement('div', 'section-header');
+            header.innerHTML = `<h2>🛠️ 技能矩阵</h2><span class="line"></span>`;
+            container.appendChild(header);
+
+            const grid = createElement('div', 'skills-grid');
+            resume.skills.forEach(group => {
+                const g = createElement('div', 'skill-group');
+                const title = createElement('div', 'group-title', group.category);
+                g.appendChild(title);
+                const items = createElement('div', 'skill-items');
+                group.items.forEach(item => {
+                    const tag = createElement('span', 'skill-tag', item);
+                    items.appendChild(tag);
+                });
+                g.appendChild(items);
+                grid.appendChild(g);
+            });
+            container.appendChild(grid);
+            section.appendChild(container);
+            return section;
+        }
+
+        // ---- 渲染教育 & 证书 ----
+        function renderEducation() {
+            const section = createElement('section', 'section');
+            section.id = 'education';
+            const container = createElement('div', 'container');
+            const header = createElement('div', 'section-header');
+            header.innerHTML = `<h2>🎓 教育与证书</h2><span class="line"></span>`;
+            container.appendChild(header);
+
+            const grid = createElement('div', 'edu-cert-grid');
+
+            const eduCard = createElement('div', 'edu-card');
+            const school = createElement('div', 'school', resume.education.university);
+            const major = createElement('div', 'major', `${resume.education.major} · ${resume.education.period}`);
+            eduCard.appendChild(school);
+            eduCard.appendChild(major);
+
+            const detail = createElement('div', 'detail');
+            let detailHtml = `<div>🏫 <span class="highlight">${resume.education.highSchool}</span></div>`;
+            if (resume.education.highSchoolDetail) {
+                detailHtml += `<div>📚 ${resume.education.highSchoolDetail}</div>`;
+            }
+            if (resume.education.ap) {
+                detailHtml += `<div>📖 ${resume.education.ap}</div>`;
+            }
+            if (resume.education.exam) {
+                detailHtml += `<div>📝 ${resume.education.exam}</div>`;
+            }
+            detail.innerHTML = detailHtml;
+            eduCard.appendChild(detail);
+            grid.appendChild(eduCard);
+
+            const certCard = createElement('div', 'edu-card');
+            const certTitle = createElement('div', 'school', '🏅 获奖与证书');
+            certCard.appendChild(certTitle);
+            const certList = createElement('div', 'cert-list');
+            resume.certificates.forEach(c => {
+                const item = createElement('span', 'cert-item');
+                item.innerHTML = `${c.name} ${c.year ? `<span class="year">${c.year}</span>` : ''}`;
+                certList.appendChild(item);
+            });
+            certCard.appendChild(certList);
+            grid.appendChild(certCard);
+
+            container.appendChild(grid);
+            section.appendChild(container);
+            return section;
+        }
+
+        // ---- 页脚 ----
+        function renderFooter() {
+            const footer = createElement('footer', 'footer');
+            const container = createElement('div', 'container');
+            container.innerHTML = resume.footer;
+            footer.appendChild(container);
+            return footer;
+        }
+
+        // ---- Toast ----
+        function showToast(msg) {
+            const toast = document.getElementById('copyToast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+
+        // ---- 深色模式 ----
+        function initTheme() {
+            const stored = localStorage.getItem('theme');
+            const prefers = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            const theme = stored || prefers;
+            document.documentElement.setAttribute('data-theme', theme);
+            const btn = document.getElementById('themeToggle');
+            btn.textContent = theme === 'dark' ? '☀️' : '🌓';
+            return theme;
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            const btn = document.getElementById('themeToggle');
+            btn.textContent = next === 'dark' ? '☀️' : '🌓';
+        }
+
+        // ---- 返回顶部 ----
+        function initBackTop() {
+            const btn = document.getElementById('backTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 400) {
+                    btn.classList.add('visible');
+                } else {
+                    btn.classList.remove('visible');
+                }
+            });
+            btn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // ---- 移动端导航 ----
+        function initMobileNav() {
+            const toggle = document.getElementById('navToggle');
+            const links = document.getElementById('navLinks');
+            toggle.addEventListener('click', () => {
+                const open = links.classList.toggle('open');
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                toggle.textContent = open ? '✕' : '☰';
+            });
+            links.querySelectorAll('a').forEach(a => {
+                a.addEventListener('click', () => {
+                    links.classList.remove('open');
+                    toggle.setAttribute('aria-expanded', 'false');
+                    toggle.textContent = '☰';
+                });
+            });
+        }
+
+        // ---- 主渲染 ----
+        function render() {
+            app.appendChild(renderHero());
+            app.appendChild(renderHighlights());
+            app.appendChild(renderExperience());
+            app.appendChild(renderProjects());
+            app.appendChild(renderGallery());    // 作品集
+            app.appendChild(renderSkills());
+            app.appendChild(renderEducation());
+            app.appendChild(renderFooter());
+
+            initTheme();
+            initBackTop();
+            initMobileNav();
+
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+            window.addEventListener('beforeprint', () => {
+                document.querySelectorAll('.tabs-panel').forEach(p => p.style.display = 'block');
+            });
+            window.addEventListener('afterprint', () => {
+                document.querySelectorAll('.tabs-panel').forEach(p => {
+                    if (!p.classList.contains('active')) p.style.display = '';
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', render);
+    </script>
+
+</body>
+</html>
+```
